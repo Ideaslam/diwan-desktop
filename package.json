@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "repository": "github:Ideaslam/diwan-desktop",
   "bugs": "https://github.com/Ideaslam/diwan-desktop/issues",
-  "author": "Kandra Labs, Inc. <support@zulip.com>",
+  "author": "Roya",
   "type": "module",
   "main": "./out/main/index.js",
   "engines": {
@@ -75,7 +75,7 @@
   },
   "productName": "Diwan",
   "desktopName": "com.roya.diwan.desktop",
-  "copyright": "Kandra Labs, Inc.",
+  "copyright": "© 2026 Roya. Based on Zulip, © 2020 Kandra Labs, Inc.",
   "build": {
     "appId": "com.roya.diwan",
     "asar": true,
@@ -85,7 +85,7 @@
     "files": [
       "out/**/*"
     ],
-    "copyright": "©2020 Kandra Labs, Inc.",
+    "copyright": "© 2026 Roya. Based on Zulip, © 2020 Kandra Labs, Inc.",
     "toolsets": {
       "appimage": "1.0.3"
     },
@@ -125,7 +125,7 @@
         "AppImage",
         "snap"
       ],
-      "maintainer": "Akash Nimare <akash@zulip.com>",
+      "maintainer": "Roya",
       "artifactName": "${productName}-${version}-${arch}.${ext}",
       "syncDesktopName": true
     },

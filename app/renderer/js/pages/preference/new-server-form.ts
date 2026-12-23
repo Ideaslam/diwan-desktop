@@ -1,7 +1,6 @@
 import {dialog} from "@electron/remote";
 
 import {html} from "../../../../common/html.ts";
-import * as LinkUtil from "../../../../common/link-util.ts";
 import {t} from "../../../../common/translation-util.ts";
 import {generateNodeFromHtml} from "../../components/base.ts";
 import {ipcRenderer} from "../../typed-ipc-renderer.ts";
@@ -28,18 +27,6 @@ export function initNewServerForm({
       </div>
       <div class="server-center">
         <button id="connect">${t.__("Connect")}</button>
-      </div>
-      <div class="server-center">
-        <div class="divider">
-          <hr class="left" />
-          ${t.__("OR")}
-          <hr class="right" />
-        </div>
-      </div>
-      <div class="server-center">
-        <button id="open-create-org-link">
-          ${t.__("Create a new organization")}
-        </button>
       </div>
       <div class="server-center">
         <div class="server-network-option">
@@ -88,15 +75,6 @@ export function initNewServerForm({
     if (event.key === "Enter") {
       void submitFormHandler();
     }
-  });
-
-  // Open create new org link in default browser
-  const link = "https://zulip.com/new/";
-  const externalCreateNewOrgElement = $root.querySelector(
-    "#open-create-org-link",
-  )!;
-  externalCreateNewOrgElement.addEventListener("click", () => {
-    void LinkUtil.openBrowser(new URL(link));
   });
 
   const networkSettingsId = $root.querySelector(".server-network-option")!;

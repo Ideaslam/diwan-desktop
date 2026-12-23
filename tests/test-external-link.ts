@@ -6,9 +6,9 @@ import test from "tape";
 
 import * as setup from "./setup.ts";
 
-// Create new org link should open in the default browser.  This relies on
+// External links should open in the default browser.  This relies on
 // the fake xdg-open from setup.ts.
-test("new-org-link", {skip: process.platform !== "linux"}, async (t) => {
+test("external-link", {skip: process.platform !== "linux"}, async (t) => {
   t.timeoutAfter(50e3);
   const app = await setup.createApp();
   try {
@@ -22,9 +22,15 @@ test("new-org-link", {skip: process.platform !== "linux"}, async (t) => {
     const mainWindow = await windows.shift();
     t.equal(await mainWindow.title(), "Diwan");
 
-    await mainWindow.click("#open-create-org-link");
+    // On first start, the form for adding an organization covers the menu.
+    await mainWindow.click("#open-network-settings");
+    await mainWindow.click("#nav-Shortcuts");
+    await mainWindow.click("#open-hotkeys-link");
 
-    t.equal(await setup.nextOpenedUrl(), "https://zulip.com/new/");
+    t.equal(
+      await setup.nextOpenedUrl(),
+      "https://zulip.com/help/keyboard-shortcuts",
+    );
   } finally {
     await setup.endTest(app);
   }

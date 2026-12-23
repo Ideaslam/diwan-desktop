@@ -539,31 +539,6 @@ input.toggle-round + label.disallowed {
   background: var(--diwan-ink-hover);
 }
 
-.server-center #open-create-org-link {
-  background: var(--diwan-soft);
-  color: var(--diwan-ink);
-}
-
-.server-center #open-create-org-link:hover {
-  background: var(--diwan-soft-hover);
-}
-
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--diwan-text-quiet);
-  font-size: 13px;
-}
-
-.divider hr {
-  flex: 1;
-  height: 1px;
-  margin: 0;
-  border: none;
-  background: var(--diwan-border);
-}
-
 .server-network-option {
   display: inline-flex;
   align-items: center;
