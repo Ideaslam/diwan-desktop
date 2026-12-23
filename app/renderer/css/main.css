@@ -8,18 +8,21 @@ body {
   margin: 0;
   cursor: default;
   user-select: none;
+  font-family: var(--diwan-font);
 }
 
+/* The canvas is behind both the organization bar and the pages, so that the
+   bar continues into the colored frame that the web app draws. */
 #content {
   display: flex;
   height: 100%;
+  background: var(--diwan-canvas);
 }
 
 .toggle-sidebar {
-  background: rgb(34 44 49 / 100%);
-  width: 54px;
-  padding: 27px 0 20px;
-  justify-content: space-between;
+  box-sizing: border-box;
+  width: 60px;
+  padding: 12px 0;
   display: flex;
   flex-direction: column;
   -webkit-app-region: drag;
@@ -43,25 +46,14 @@ body {
 }
 
 #view-controls-container {
-  height: calc(100% - 208px);
-  scrollbar-gutter: stable both-edges;
+  /* The rest is for the four action buttons. */
+  height: calc(100% - 184px);
   overflow-y: hidden;
-}
-
-#view-controls-container::-webkit-scrollbar {
-  width: 4px;
-}
-
-#view-controls-container::-webkit-scrollbar-track {
-  background-color: rgb(0 0 0 / 30%);
-}
-
-#view-controls-container::-webkit-scrollbar-thumb {
-  background-color: rgb(169 169 169 / 100%);
+  scrollbar-width: none;
 }
 
 #view-controls-container:hover {
-  overflow-y: scroll;
+  overflow-y: auto;
 }
 
 /*******************
@@ -75,7 +67,7 @@ body {
 }
 
 .material-icons {
-  font-family: "Material Icons"; /* eslint-disable-line css/font-family-fallbacks */
+  font-family: "Material Symbols Rounded"; /* eslint-disable-line css/font-family-fallbacks */
   font-weight: normal;
   font-style: normal;
 
@@ -88,185 +80,202 @@ body {
   overflow-wrap: normal;
   white-space: nowrap;
   direction: ltr;
-
-  /* Support for all WebKit browsers. */
   -webkit-font-smoothing: antialiased;
-
-  /* Support for Safari and Chrome. */
-  text-rendering: optimizelegibility;
 }
 
 #actions-container {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 60px;
   position: fixed;
-  bottom: 0;
+  bottom: 12px;
 }
 
 .action-button {
   display: flex;
-  flex-direction: column;
-  padding: 12px;
-}
-
-.action-button:hover {
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   cursor: pointer;
+  -webkit-app-region: no-drag;
 }
 
 .action-button i {
-  color: hsl(200.53deg 14.96% 49.8%);
-  font-size: 28px;
+  color: hsl(0deg 0% 100% / 88%);
+  font-size: 22px;
 }
 
-.action-button:hover i {
-  color: hsl(202.22deg 15.08% 64.9%);
+.action-button:hover {
+  background-color: hsl(0deg 0% 100% / 16%);
 }
 
+.action-button:hover i,
 .action-button > .dnd-on {
-  color: hsl(200.53deg 14.96% 85%);
+  color: hsl(0deg 0% 100%);
 }
 
-.action-button:hover > .dnd-on {
-  color: hsl(202.22deg 15.08% 95%);
+.action-button:has(> .dnd-on) {
+  background-color: hsl(0deg 0% 100% / 16%);
 }
 
 .action-button.active {
-  /* background-color: rgba(255, 255, 255, 0.25); */
-  background-color: rgb(239 239 239 / 100%);
-  opacity: 0.9;
-  padding-right: 14px;
+  background-color: hsl(0deg 0% 100%);
 }
 
 .action-button.active i {
-  color: rgb(28 38 43 / 100%);
+  color: hsl(228deg 12% 9%);
 }
 
 .action-button.disable {
-  opacity: 0.6;
+  cursor: default;
 }
 
 .action-button.disable:hover {
-  cursor: not-allowed;
+  background-color: transparent;
 }
 
-.action-button.disable:hover i {
-  color: rgb(108 133 146 / 100%);
+.action-button.disable i {
+  color: hsl(0deg 0% 100% / 45%);
 }
 
 .tab {
   position: relative;
-  margin: 2px 0;
+  margin: 3px 0;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
+  -webkit-app-region: no-drag;
 }
 
-.tab:first-child {
-  margin-top: 9px;
+/* Marks the open organization at the edge of the window. */
+.tab::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 4px;
+  height: 0;
+  border-radius: 0 4px 4px 0;
+  background-color: hsl(0deg 0% 100%);
+  transition:
+    height 0.15s ease,
+    top 0.15s ease;
 }
 
-.tab .server-icons {
-  width: 35px;
-  vertical-align: top;
-  border-radius: 4px;
+.tab:hover::before {
+  top: 16px;
+  height: 8px;
+}
+
+.tab.active::before {
+  top: 8px;
+  height: 24px;
 }
 
 .tab .server-tab {
-  width: 100%;
-  height: 35px;
-  position: relative;
-  margin-top: 5px;
-  z-index: 11;
-  line-height: 31px;
-  color: rgb(238 238 238 / 100%);
-  text-align: center;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid transparent;
+  border-radius: 11px;
+  color: hsl(0deg 0% 100%);
   overflow: hidden;
-  opacity: 0.6;
-  padding: 6px 0;
-}
-
-.server-tab .alt-icon {
-  font-family: Verdana, sans-serif;
-  font-weight: 600;
-  font-size: 22px;
-  border: 2px solid rgb(34 44 49 / 100%);
-  margin-left: 17%;
-  width: 35px;
-  border-radius: 4px;
-}
-
-.tab .server-tab:hover {
-  opacity: 0.8;
 }
 
 .tab.active .server-tab {
-  opacity: 1;
-  background-color: rgb(100 132 120 / 100%);
+  border-color: hsl(0deg 0% 100%);
 }
 
-.tab.functional-tab {
-  height: 46px;
-  padding: 0;
+.tab .server-icons,
+.server-tab .alt-icon {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+}
+
+.server-tab .alt-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: hsl(0deg 0% 100%);
+  color: hsl(268deg 56% 42%);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.tab.functional-tab .server-tab {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background-color: hsl(0deg 0% 100% / 12%);
+}
+
+.tab.functional-tab:hover .server-tab {
+  background-color: hsl(0deg 0% 100% / 24%);
 }
 
 .tab.functional-tab.active .server-tab {
-  padding: 2px 0;
-  height: 40px;
-  background-color: rgb(255 255 255 / 25%);
+  background-color: hsl(0deg 0% 100%);
+  color: hsl(228deg 12% 9%);
 }
 
 .tab.functional-tab .server-tab i {
-  font-size: 28px;
-  line-height: 36px;
+  font-size: 22px;
 }
 
-.tab .server-tab-badge.active {
-  border-radius: 9px;
-  min-width: 11px;
-  padding: 0 3px;
-  height: 17px;
-  background-color: rgb(244 67 54 / 100%);
-  font-size: 10px;
-  font-family: sans-serif;
-  position: absolute;
-  z-index: 15;
-  top: 6px;
-  float: right;
-  color: rgb(255 255 255 / 100%);
-  text-align: center;
-  line-height: 17px;
-  display: block;
-  right: 0;
+#add-tab::before {
+  display: none;
 }
 
 .tab .server-tab-badge {
   display: none;
 }
 
+.tab .server-tab-badge.active {
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  z-index: 15;
+  top: -3px;
+  right: 3px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background-color: var(--diwan-unread);
+  color: hsl(0deg 0% 100%);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
 .tab .server-tab-badge.close-button {
-  width: 16px;
   padding: 0;
 }
 
 .tab .server-tab-badge.close-button i {
-  font-size: 13px;
-  line-height: 17px;
-}
-
-#add-tab {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
+  font-size: 14px;
+  line-height: 18px;
 }
 
 .tab .server-tab-shortcut {
-  color: rgb(100 132 120 / 100%);
-  font-size: 12px;
+  margin: 1px 0 3px;
+  color: hsl(0deg 0% 100% / 80%);
+  font-size: 10px;
+  font-weight: 500;
   text-align: center;
-  font-family: sans-serif;
-  margin-bottom: 5px;
 }
 
 .refresh {
@@ -279,7 +288,7 @@ body {
   }
 
   to {
-    transform: rotate(-360deg);
+    transform: rotate(360deg);
   }
 }
 
@@ -293,18 +302,16 @@ body {
   width: 100%;
 }
 
-/* Pseudo element for loading indicator */
+/* An empty window with a loading indicator, where the web app will draw its
+   own window. */
 #webviews-container::before {
   content: "";
   position: absolute;
   z-index: 1;
-
-  /* Spinner is released under loading.io free License: https://loading.io/license/#free-license */
-  background: rgb(255 255 255 / 100%) url("../img/ic_loading.svg") no-repeat;
-  background-size: 60px 60px;
-  background-position: center;
-  width: 100%;
-  height: 100%;
+  inset: 8px 8px 8px 0;
+  border-radius: 14px;
+  background: var(--diwan-window) url("../img/ic_loading.svg") no-repeat
+    center / 44px 44px;
 }
 
 /* When the active webview is loaded */
@@ -342,11 +349,9 @@ webview.focus {
 }
 
 .webview-unsupported {
-  background: rgb(254 243 199);
-  border: 1px solid rgb(253 230 138);
-  color: rgb(69 26 3);
-  font-family: system-ui;
-  font-size: 14px;
+  background: light-dark(hsl(44deg 90% 92%), hsl(40deg 40% 16%));
+  color: light-dark(hsl(30deg 80% 18%), hsl(44deg 80% 86%));
+  font-size: 13px;
   display: flex;
 }
 
@@ -355,13 +360,13 @@ webview.focus {
 }
 
 .webview-unsupported-message {
-  padding: 0.3em;
+  padding: 8px;
   flex: 1;
   text-align: center;
 }
 
 .webview-unsupported-dismiss {
-  padding: 0.3em;
+  padding: 8px 12px;
   cursor: pointer;
 }
 
@@ -371,76 +376,26 @@ webview.focus {
 #dnd-tooltip,
 #back-tooltip,
 #reload-tooltip,
-#setting-tooltip {
-  font-family: sans-serif;
-  background: rgb(34 44 49 / 100%);
-  margin-left: 48px;
-  padding: 6px 8px;
-  position: absolute;
-  margin-top: 0;
-  z-index: 1000;
-  color: rgb(255 255 255 / 100%);
-  border-radius: 4px;
-  text-align: center;
-  width: 55px;
-  font-size: 14px;
-}
-
-#loading-tooltip::after,
-#dnd-tooltip::after,
-#back-tooltip::after,
-#reload-tooltip::after,
-#setting-tooltip::after {
-  content: " ";
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  border-right: 8px solid rgb(34 44 49 / 100%);
-  position: absolute;
-  top: 7px;
-  right: 68px;
+#setting-tooltip,
+#add-server-tooltip,
+.server-tooltip {
+  position: fixed;
+  left: 64px;
+  z-index: 5000 !important;
+  width: max-content;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: hsl(228deg 12% 9%);
+  box-shadow: 0 4px 14px hsl(0deg 0% 0% / 30%);
+  color: hsl(0deg 0% 100%);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
 }
 
 #add-server-tooltip,
 .server-tooltip {
-  font-family: arial, sans-serif;
-  background: rgb(34 44 49 / 100%);
-  left: 56px;
-  padding: 10px 20px;
-  position: fixed;
-  margin-top: 11px;
-  z-index: 5000 !important;
-  color: rgb(255 255 255 / 100%);
-  border-radius: 4px;
-  text-align: center;
-  width: max-content;
-  font-size: 14px;
-}
-
-#add-server-tooltip::after,
-.server-tooltip::after {
-  content: " ";
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  border-right: 8px solid rgb(34 44 49 / 100%);
-  position: absolute;
-  top: 10px;
-  left: -5px;
-}
-
-#collapse-button {
-  bottom: 30px;
-  left: 20px;
-  position: absolute;
-  width: 24px;
-  height: 24px;
-  background: rgb(34 44 49 / 100%);
-  border-radius: 20px;
-  cursor: pointer;
-  box-shadow: rgb(153 153 153 / 100%) 1px 1px;
-}
-
-#collapse-button i {
-  color: rgb(239 239 239 / 100%);
+  margin-top: 5px;
 }
 
 #main-container {
@@ -460,14 +415,15 @@ webview.focus {
 
 .popup .popuptext {
   visibility: hidden;
-  background-color: rgb(85 85 85 / 100%);
-  color: rgb(255 255 255 / 100%);
+  background-color: hsl(228deg 12% 9%);
+  color: hsl(0deg 0% 100%);
   text-align: center;
-  border-radius: 6px;
+  border-radius: 8px;
   padding: 9px 0;
   position: absolute;
   z-index: 1000;
-  font-family: arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
   width: 240px;
   top: 15px;
   height: 20px;

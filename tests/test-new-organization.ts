@@ -20,7 +20,7 @@ test("new-org-link", {skip: process.platform !== "linux"}, async (t) => {
     app.on("window", async (win) => windows.push(win));
 
     const mainWindow = await windows.shift();
-    t.equal(await mainWindow.title(), "Zulip");
+    t.equal(await mainWindow.title(), "Diwan");
 
     await mainWindow.click("#open-create-org-link");
 

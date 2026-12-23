@@ -71,7 +71,7 @@ function createMainWindow(): BrowserWindow {
 
   const win = new BrowserWindow({
     // This settings needs to be saved in config
-    title: "Zulip",
+    title: "Diwan",
     icon: iconPath(),
     x: mainWindowState.x,
     y: mainWindowState.y,
@@ -118,7 +118,7 @@ function createMainWindow(): BrowserWindow {
     }
   });
 
-  win.setTitle("Zulip");
+  win.setTitle("Diwan");
 
   win.on("enter-full-screen", () => {
     send(win.webContents, "enter-fullscreen");
@@ -156,7 +156,7 @@ function createMainWindow(): BrowserWindow {
   }
 
   // Used for notifications on Windows
-  app.setAppUserModelId("org.zulip.zulip-electron");
+  app.setAppUserModelId("com.roya.diwan");
 
   remoteMain.initialize();
 
@@ -423,7 +423,7 @@ function createMainWindow(): BrowserWindow {
       properties.activeTabIndex !== undefined &&
       (activeTab = properties.tabs[properties.activeTabIndex]) !== undefined
     ) {
-      mainWindow.setTitle(`Zulip - ${activeTab.label}`);
+      mainWindow.setTitle(`Diwan - ${activeTab.label}`);
     }
   });
 

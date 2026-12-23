@@ -16,7 +16,7 @@ test("app runs", async (t) => {
     app.on("window", async (win) => windows.push(win));
 
     const mainWindow = await windows.shift();
-    t.equal(await mainWindow.title(), "Zulip");
+    t.equal(await mainWindow.title(), "Diwan");
 
     await mainWindow.waitForSelector("#connect");
   } finally {

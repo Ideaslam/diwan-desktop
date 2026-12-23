@@ -5,10 +5,10 @@ import {ipcRenderer} from "./typed-ipc-renderer.ts";
 const config = {
   unreadCount: 0,
   showUnreadCount: true,
-  unreadColor: "#000000",
-  readColor: "#000000",
-  unreadBackgroundColor: "#B9FEEA",
-  readBackgroundColor: "#B9FEEA",
+  unreadColor: "#ffffff",
+  readColor: "#ffffff",
+  unreadBackgroundColor: "#ce3922",
+  readBackgroundColor: "#ce3922",
   size: 100,
 };
 

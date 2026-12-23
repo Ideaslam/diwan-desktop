@@ -522,7 +522,7 @@ export class ServerManagerView {
       return;
     }
 
-    $altIcon.textContent = realmName === "" ? "Z" : realmName.charAt(0);
+    $altIcon.textContent = realmName === "" ? "D" : realmName.charAt(0);
     $altIcon.classList.add("server-icon", "alt-icon");
 
     $img.remove();
@@ -644,7 +644,7 @@ export class ServerManagerView {
     await this.openFunctionalTab({
       page: "About",
       label: t.__("About"),
-      materialIcon: "sentiment_very_satisfied",
+      materialIcon: "info",
       async makeView() {
         aboutView = await AboutView.create();
         aboutView.$view.classList.add("functional-view");
@@ -884,7 +884,7 @@ export class ServerManagerView {
             },
           },
           {
-            label: t.__("Copy Zulip URL"),
+            label: t.__("Copy Diwan URL"),
             click() {
               ipcRenderer.send("copy-text", DomainUtil.getDomain(index).url);
             },
@@ -1178,7 +1178,7 @@ export class ServerManagerView {
         canvas.width = 128;
         canvas.style.letterSpacing = "-5px";
         const context = canvas.getContext("2d")!;
-        context.fillStyle = "#f42020";
+        context.fillStyle = "#ce3922";
         context.beginPath();
         context.ellipse(64, 64, 64, 64, 0, 0, 2 * Math.PI);
         context.fill();
@@ -1277,7 +1277,7 @@ window.addEventListener("load", () => {
             >
           </div>
           <div class="action-button disable" id="loading-action">
-            <i class="refresh material-icons md-48">loop</i>
+            <i class="refresh material-icons md-48">progress_activity</i>
             <span id="loading-tooltip" style="display: none"
               >${t.__("Loading")}</span
             >

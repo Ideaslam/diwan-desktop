@@ -41,7 +41,7 @@ try {
   if (typeof oldDomain === "string") {
     (async () => {
       await addDomain({
-        alias: "Zulip",
+        alias: "Diwan",
         url: oldDomain,
       });
       database.delete("/domain");
@@ -214,7 +214,7 @@ export function getUnsupportedMessage(
   if (server.zulipFeatureLevel < 65 /* Zulip Server 4.0 */) {
     const realm = new URL(server.url).hostname;
     return t.__(
-      "{{{server}}} runs an outdated Zulip Server version {{{version}}}. It may not fully work in this app.",
+      "{{{server}}} runs an outdated Diwan server version {{{version}}}. It may not fully work in this app.",
       {server: realm, version: server.zulipVersion},
     );
   }

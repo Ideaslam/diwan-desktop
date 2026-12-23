@@ -2,6 +2,7 @@ import {html} from "../../../../common/html.ts";
 import * as LinkUtil from "../../../../common/link-util.ts";
 import {t} from "../../../../common/translation-util.ts";
 import {generateNodeFromHtml} from "../../components/base.ts";
+import * as DomainUtil from "../../utils/domain-util.ts";
 
 type FindAccountsProperties = {
   $root: Element;
@@ -24,7 +25,11 @@ export function initFindAccounts(properties: FindAccountsProperties): void {
     <div class="settings-card certificate-card">
       <div class="certificate-input">
         <div>${t.__("Organization URL")}</div>
-        <input class="setting-input-value" value="zulipchat.com" />
+        <input
+          class="setting-input-value"
+          placeholder="${t.__("chat.your-organization.com")}"
+          value="${DomainUtil.getDomains()[0]?.url ?? ""}"
+        />
       </div>
       <div class="certificate-input">
         <button class="green w-150" id="find-accounts-button">
@@ -43,12 +48,6 @@ export function initFindAccounts(properties: FindAccountsProperties): void {
 
   $findAccountsButton.addEventListener("click", () => {
     void findAccounts($serverUrlField.value);
-  });
-
-  $serverUrlField.addEventListener("click", () => {
-    if ($serverUrlField.value === "zulipchat.com") {
-      $serverUrlField.setSelectionRange(0, 0);
-    }
   });
 
   $serverUrlField.addEventListener("keypress", (event) => {

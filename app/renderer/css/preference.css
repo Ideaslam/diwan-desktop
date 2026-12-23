@@ -1,64 +1,85 @@
 @import url("@yaireo/tagify/dist/tagify.css");
 
 :host {
+  box-sizing: border-box;
   contain: strict;
   display: flow-root;
+  padding: 8px 8px 8px 0;
   cursor: default;
   user-select: none;
-  font-family: menu, "Helvetica Neue", sans-serif;
+  font-family: var(--diwan-font);
   -webkit-font-smoothing: antialiased;
   font-size: 14px;
-  background: rgb(239 239 239 / 100%);
-  letter-spacing: -0.08px;
-  line-height: 18px;
-  color: rgb(34 44 49 / 100%);
+  line-height: 20px;
+  color: var(--diwan-text);
 
   /* Copied from https://github.com/yairEO/tagify/blob/v4.17.7/src/tagify.scss#L4-L8 */
-  --tagify-dd-color-primary: rgb(53 149 246);
-  --tagify-dd-bg-color: rgb(255 255 255);
+  --tagify-dd-color-primary: var(--diwan-accent);
+  --tagify-dd-bg-color: var(--diwan-window);
   --tagify-dd-item-pad: 0.3em 0.5em;
+}
+
+/* Tagify sets its colors on :root, which isn't part of this shadow tree. */
+/* stylelint-disable selector-class-pattern, custom-property-pattern -- not our names */
+.tagify,
+.tagify__dropdown {
+  --tags-border-color: var(--diwan-input-border);
+  --tags-hover-border-color: var(--diwan-input-border);
+  --tags-focus-border-color: var(--diwan-focus);
+  --tag-bg: var(--diwan-soft);
+  --tag-hover: var(--diwan-soft-hover);
+  --tag-text-color: var(--diwan-text);
+  --tag-text-color--edit: var(--diwan-text);
+  --tag-remove-btn-color: var(--diwan-text-quiet);
+  --input-color: var(--diwan-text);
+  --placeholder-color: var(--diwan-text-quiet);
+
+  border-radius: 8px;
+}
+/* stylelint-enable selector-class-pattern, custom-property-pattern */
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--diwan-focus);
+  outline-offset: 2px;
 }
 
 kbd {
   display: inline-block;
-  border: 1px solid rgb(204 204 204 / 100%);
-  border-radius: 4px;
-  font-size: 15px;
-  font-family: "Courier New", Courier, monospace;
-  font-weight: bold;
+  min-width: 14px;
+  padding: 2px 7px;
+  border: 1px solid var(--diwan-border);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background-color: var(--diwan-soft);
+  color: var(--diwan-ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
   white-space: nowrap;
-  background-color: rgb(247 247 247 / 100%);
-  color: rgb(51 51 51 / 100%);
-  margin: 0 0.1em;
-  padding: 0.3em 0.8em;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 100%);
-  line-height: 1.4;
-}
-
-table,
-th,
-td {
-  border-collapse: collapse;
-  color: rgb(56 52 48 / 100%);
 }
 
 table {
   width: 100%;
-  margin-top: 18px;
-  margin-bottom: 18px;
+  border-collapse: collapse;
 }
 
 td {
-  padding: 5px;
+  padding: 7px 0;
 }
 
 td:nth-child(odd) {
-  text-align: right;
-  width: 50%;
+  width: 45%;
 }
 
 .material-icons {
-  font-family: "Material Icons"; /* eslint-disable-line css/font-family-fallbacks */
+  font-family: "Material Symbols Rounded"; /* eslint-disable-line css/font-family-fallbacks */
   font-weight: normal;
   font-style: normal;
 
@@ -71,53 +92,69 @@ td:nth-child(odd) {
   overflow-wrap: normal;
   white-space: nowrap;
   direction: ltr;
-
-  /* Support for all WebKit browsers. */
   -webkit-font-smoothing: antialiased;
-
-  /* Support for Safari and Chrome. */
-  text-rendering: optimizelegibility;
 }
 
 #content {
   display: flex !important;
   height: 100%;
-  font-family: Montserrat, sans-serif;
+  border-radius: 14px;
+  background: var(--diwan-window);
+  overflow: hidden;
 }
 
 #sidebar {
-  width: 150px;
-  min-width: 100px;
-  padding: 30px 30px 30px 35px;
-  display: flex;
-  flex-direction: column;
-  font-size: 16px;
-  background: rgb(242 242 242 / 100%);
+  box-sizing: border-box;
+  flex: none;
+  width: 232px;
+  padding: 20px 12px;
+  border-inline-end: 1px solid var(--diwan-border);
+  background: var(--diwan-sidebar);
+}
+
+#settings-header {
+  padding: 0 12px;
+  color: var(--diwan-ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
 }
 
 #nav-container {
-  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 0;
 }
 
 .nav {
-  padding: 7px 0;
-  color: rgb(70 78 90 / 100%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
-.nav.active {
-  color: rgb(78 191 172 / 100%);
-  cursor: default;
-  position: relative;
+.nav i {
+  flex: none;
+  color: var(--diwan-text-quiet);
+  font-size: 20px;
 }
 
-.nav.active::before {
-  background: rgb(70 78 90 / 100%);
-  width: 3px;
-  height: 18px;
-  position: absolute;
-  left: -8px;
-  content: "";
+.nav:hover {
+  background: var(--diwan-soft-hover);
+}
+
+.nav.active {
+  background: var(--diwan-soft-hover);
+  color: var(--diwan-ink);
+  font-weight: 500;
+  cursor: default;
+}
+
+.nav.active i {
+  color: var(--diwan-ink);
 }
 
 /* We don't want to show this in nav item since we have the + button for adding an Organization */
@@ -127,318 +164,261 @@ td:nth-child(odd) {
   display: none;
 }
 
-#settings-header {
-  font-size: 22px;
-  color: rgb(34 44 49 / 100%);
-  font-weight: bold;
-  text-transform: uppercase;
-}
-
 #settings-container {
-  width: 100%;
-  display: flex;
-  padding: 30px;
-  overflow-y: scroll;
-}
-
-#new-server-container {
-  padding-left: 42px;
-  padding-top: 25px;
-  margin-right: 16px;
-}
-
-.title {
-  font-weight: 500;
-  color: rgb(34 44 49 / 100%);
-}
-
-.page-title {
-  color: rgb(34 44 49 / 100%);
-  font-size: 15px;
-  font-weight: bold;
-  padding: 4px 0 6px;
-}
-
-.add-server-info-row {
-  display: flex;
-  margin: 8px 0 0;
-}
-
-.add-server-info-right {
-  flex-grow: 1;
-  margin-top: 10px;
-}
-
-.sub-title {
-  padding: 4px 0 6px;
-  font-weight: bold;
-  color: rgb(97 97 97 / 100%);
-}
-
-img.server-info-icon {
-  width: 36px;
-  height: 36px;
-  padding: 4px 4px 4px 10px;
-  cursor: pointer;
-  vertical-align: middle;
-}
-
-.server-info-left {
-  margin: 4px 20px 0 0;
-  min-width: 40%;
-}
-
-.server-info-right {
-  margin-top: 4px;
-  width: 55%;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-grow: 1;
-}
-
-.server-info-row {
-  display: inline-block;
-  margin: 5px 0 0;
-}
-
-.server-info-left .server-info-row {
-  display: inline-flex;
-  align-items: inherit;
-  vertical-align: -2px;
-  position: relative;
-}
-
-.server-url {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.server-info-alias {
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.server-url-info {
-  margin-right: 10px;
-}
-
-.setting-input-key {
-  font-size: 14px;
-  height: 27px;
-  line-height: 27px;
-  font-weight: bold;
-  background: transparent;
-  flex-wrap: nowrap;
-  margin-right: 10px;
-}
-
-.setting-input-value {
-  flex-grow: 1;
-  font-size: 14px;
-  border-radius: 4px;
-  padding: 13px;
-  border: rgb(237 237 237 / 100%) 2px solid;
-  outline-width: 0;
-  background: transparent;
-  max-width: 450px;
-}
-
-.setting-input-value:focus {
-  border: rgb(78 191 172 / 100%) 2px solid;
-}
-
-.invalid-input-value:focus {
-  border: rgb(239 83 80 / 100%) 2px solid;
-}
-
-.manual-proxy-block {
-  width: 96%;
-}
-
-.actions-container {
-  display: flex;
-  font-size: 14px;
-  color: rgb(35 93 58 / 100%);
-  vertical-align: middle;
-  margin: 10px 0;
-  flex-wrap: wrap;
-}
-
-.action {
-  display: flex;
-  align-items: center;
-  padding: 0 10px;
-  margin-right: 10px;
-}
-
-.action i {
-  margin-right: 5px;
-  font-size: 18px;
-  line-height: 26px;
+  flex: 1;
+  min-width: 0;
+  padding: 24px 32px;
+  overflow-y: auto;
+  scrollbar-color: var(--diwan-input-border) transparent;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }
 
 .settings-pane {
-  flex-grow: 1;
-  min-width: 550px;
+  max-width: 720px;
+  margin: 0 auto;
 }
 
-.action:hover {
-  cursor: pointer;
+.title,
+.page-title {
+  padding: 4px 0 8px;
+  color: var(--diwan-ink);
+  font-size: 16px;
+  font-weight: 600;
 }
 
-.action.disabled {
-  color: rgb(153 153 153 / 100%);
+.title:empty {
+  display: none;
 }
 
-.action.disabled:hover {
-  cursor: default;
+/* This says that there are no organizations, so it isn't a heading. */
+#existing-servers {
+  color: var(--diwan-text-quiet);
+  font-size: 14px;
+  font-weight: 400;
 }
 
 .settings-card {
   display: flex;
   flex-wrap: wrap;
-  padding: 12px 30px;
-  margin: 10px 0 20px;
-  background: rgb(255 255 255 / 100%);
-  width: 80%;
-  transition: all 0.2s;
-}
-
-.settings-card:hover {
-  box-shadow:
-    0 2px 5px 0 rgb(0 0 0 / 16%),
-    0 2px 0 0 rgb(0 0 0 / 12%);
-}
-
-.hidden {
-  display: none;
-  margin: 5px !important;
-}
-
-.red {
-  color: rgb(240 148 148);
-  background: rgb(255 255 255 / 100%);
-  border-radius: 4px;
-  display: inline-block;
-  border: 2px solid rgb(240 148 148);
-  padding: 10px;
-  width: 100px;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background-color 0.2s ease;
-  text-decoration: none;
-  text-align: center;
-}
-
-.red:hover {
-  background-color: rgb(240 148 148);
-  color: rgb(255 255 255 / 100%);
-}
-
-.green {
-  color: rgb(255 255 255 / 100%);
-  background: rgb(78 191 172 / 100%);
-  border-radius: 4px;
-  display: inline-block;
-  border: none;
-  padding: 10px;
-  width: 100px;
-  cursor: pointer;
-  font-size: 1rem;
-  font-weight: bold;
-  transition: background-color 0.2s ease;
-  text-decoration: none;
-  text-align: center;
-}
-
-.green:hover {
-  background-color: rgb(60 159 141 / 100%);
-  color: rgb(255 255 255 / 100%);
-}
-
-.w-150 {
-  width: 150px;
-}
-
-.w-250 {
-  width: 250px;
-}
-
-.grey {
-  color: rgb(158 158 158 / 100%);
-  background: rgb(250 250 250 / 100%);
-  border: 1px solid rgb(158 158 158 / 100%);
+  align-items: center;
+  margin: 0 0 24px;
+  padding: 6px 16px;
+  border: 1px solid var(--diwan-border);
+  border-radius: 12px;
 }
 
 .setting-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
-  margin: 6px;
+  min-height: 28px;
+  padding: 7px 0;
+}
+
+.setting-row:has(> .setting-control) ~ .setting-row:has(> .setting-control) {
+  border-top: 1px solid var(--diwan-border);
 }
 
 #note {
-  font-size: 10px;
+  color: var(--diwan-text-quiet);
+  font-size: 13px;
+}
+
+#note:empty {
+  display: none;
 }
 
 .code {
-  font-family: "Courier New", Courier, monospace;
+  color: var(--diwan-text-quiet);
 }
 
-i.open-tab-button {
-  padding-left: 5px;
-  font-size: 19px;
+/* Connected organizations */
+
+#server-info-container .settings-card {
+  flex-wrap: nowrap;
+  gap: 12px;
+  margin-bottom: 8px;
+  padding: 12px 16px;
+}
+
+.server-info-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 40%;
+}
+
+img.server-info-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
   cursor: pointer;
 }
 
-#css-delete-action {
+.server-info-left .server-info-row {
   display: flex;
   align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
+}
 
-  /*
-        .action class will add extra margin to right which
-        we don't want for a button; the extra margin is intended for radio buttons
-    */
-  margin-right: 0;
+.server-info-alias {
+  color: var(--diwan-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.server-info-right {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.server-url {
+  overflow: hidden;
+  color: var(--diwan-text-quiet);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+i.open-tab-button {
+  padding-inline-start: 6px;
+  color: var(--diwan-text-quiet);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#new-org-button {
+  margin: 16px 0 32px;
+}
+
+/* Text fields */
+
+.setting-input-key {
+  flex: none;
+  width: 140px;
+  font-weight: 500;
+}
+
+.setting-input-value {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--diwan-input-border);
+  border-radius: 8px;
+  background: var(--diwan-window);
+  color: var(--diwan-text);
+}
+
+.setting-input-value::placeholder {
+  color: var(--diwan-text-quiet);
+}
+
+.setting-input-value:focus {
+  border-color: var(--diwan-focus);
+  outline: 1px solid var(--diwan-focus);
+  outline-offset: 0;
+}
+
+.invalid-input-value:focus {
+  border-color: var(--diwan-danger);
+  outline-color: var(--diwan-danger);
+}
+
+.manual-proxy-block {
+  width: 100%;
+}
+
+.certificate-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0;
 }
 
 .selected-css-path,
 .download-folder-path {
-  background: rgb(238 238 238 / 100%);
-  padding: 5px 10px;
-  margin-right: 10px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--diwan-soft);
+  color: var(--diwan-text-quiet);
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* Hidden by a script when no file is chosen. */
+#remove-custom-css .setting-description {
+  min-width: 0;
+}
+
+.lang-menu {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--diwan-input-border);
+  border-radius: 8px;
+  background: var(--diwan-window);
+  color: var(--diwan-text);
+}
+
+/* Buttons */
+
+.action {
   display: flex;
-  width: 90%;
-  justify-content: space-between;
-}
-
-#remove-custom-css {
-  align-items: flex-end;
-}
-
-#new-org-button {
-  margin: 30px 0;
-}
-
-#create-organization-container {
-  font-size: 1.15em;
-}
-
-#create-organization-container i {
-  position: relative;
-  top: 3px;
-}
-
-#open-create-org-link {
+  align-items: center;
   cursor: pointer;
-  text-decoration: none;
 }
+
+#css-delete-action i {
+  margin-inline-end: 6px;
+  font-size: 18px;
+}
+
+.red,
+.green {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.red {
+  border-color: var(--diwan-border);
+  background: transparent;
+  color: var(--diwan-danger);
+}
+
+.red:hover {
+  border-color: var(--diwan-danger);
+}
+
+.green {
+  background: var(--diwan-ink);
+  color: var(--diwan-on-ink);
+}
+
+.green:hover {
+  background: var(--diwan-ink-hover);
+}
+
+.hidden {
+  display: none;
+}
+
+/* Switches */
 
 .toggle {
   position: absolute;
@@ -450,302 +430,203 @@ i.open-tab-button {
   display: block;
   position: relative;
   cursor: pointer;
-  outline: none;
   user-select: none;
 }
 
-.disallowed:hover {
-  background-color: rgb(153 153 153 / 100%);
-  cursor: not-allowed;
-}
-
 input.toggle-round + label {
-  padding: 2px;
-  width: 50px;
-  height: 25px;
-  background-color: rgb(136 136 136 / 100%);
-  border-radius: 25px;
+  box-sizing: border-box;
+  width: 40px;
+  height: 24px;
+  border-radius: 12px;
+  background-color: light-dark(hsl(228deg 6% 58%), hsl(228deg 6% 40%));
+  transition: background-color 0.15s ease;
 }
 
-input.toggle-round + label::before,
 input.toggle-round + label::after {
-  display: block;
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  bottom: 2px;
   content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: hsl(0deg 0% 100%);
+  transition: transform 0.15s ease;
 }
 
-input.toggle-round + label::before {
-  background-color: rgb(153 153 153 / 100%);
-  border-radius: 25px;
-  inset: 0;
-}
-
-input.toggle-round + label::after {
-  width: 25px;
-  height: 25px;
-  background-color: rgb(255 255 255 / 100%);
-  border-radius: 100%;
-}
-
-input.toggle-round:checked + label::before {
-  background-color: rgb(78 191 172 / 100%);
-  inset: 0;
+input.toggle-round:checked + label {
+  background-color: var(--diwan-ink);
 }
 
 input.toggle-round:checked + label::after {
-  margin-left: 25px;
+  background-color: var(--diwan-on-ink);
+  transform: translateX(16px);
 }
 
-/*  Add new server modal */
+input.toggle-round + label.disallowed {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* The page to add an organization looks like the login page of the web app. */
 
 .add-server-modal {
-  display: block;
   position: fixed;
   z-index: 1;
-  padding-top: 15vh;
-  left: 0;
-  top: 0;
-  margin: auto;
-  width: 100%;
-  height: 100%;
-
-  /* background: rgba(61, 64, 67, 15); */
-  background: linear-gradient(
-    35deg,
-    rgb(0 59 82 / 100%),
-    rgb(69 181 155 / 100%)
-  );
+  inset: 0;
+  display: flex;
+  padding: 24px;
+  background: var(--diwan-canvas);
   overflow: auto;
 }
 
-/* Modal Content */
-
 .modal-container {
-  background-color: rgb(244 247 248 / 100%);
+  box-sizing: border-box;
+  width: min(440px, 100%);
   margin: auto;
-  padding: 57px;
-  border: rgb(218 225 227 / 100%) 1px solid;
-  width: 550px;
-  height: 370px;
-  border-radius: 4px;
+}
+
+.modal-container::before {
+  content: "";
+  display: block;
+  height: 40px;
+  margin-bottom: 24px;
+  background: url("../img/diwan-on-dark.svg") no-repeat center / contain;
+}
+
+.add-server-modal .settings-pane {
+  padding: 28px 32px 20px;
+  border-radius: 14px;
+  background: var(--diwan-window);
+  box-shadow: var(--diwan-shadow);
 }
 
 .add-server-modal .page-title {
+  padding: 0 0 20px;
+  font-size: 22px;
+  line-height: 28px;
   text-align: center;
-  font-size: 1.6rem;
 }
 
-.divider {
-  margin-bottom: 30px;
-  margin-top: 30px;
-  color: rgb(125 135 138 / 100%);
+.add-server-modal .title {
+  padding: 0 0 6px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.divider hr {
-  margin-left: 8px;
-  margin-right: 8px;
-  width: 44%;
-}
-
-.left {
-  float: left;
-}
-
-.right {
-  float: right;
+.add-server-info-row {
+  display: flex;
 }
 
 .server-center {
-  width: 100%;
+  padding-top: 12px;
   text-align: center;
-  align-items: center;
-  padding-top: 13px;
-  margin-left: -5px;
 }
 
 .server-center button {
-  font-weight: bold;
-  font-size: 1.1rem;
-  margin: auto;
-  align-items: center;
-  text-align: center;
-  color: rgb(255 255 255 / 100%);
-  background: rgb(78 191 172 / 100%);
+  width: 100%;
+  height: 44px;
   border: none;
-  width: 98%;
-  height: 46px;
-  border-radius: 4px;
+  border-radius: 8px;
+  background: var(--diwan-ink);
+  color: var(--diwan-on-ink);
+  font-size: 15px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .server-center button:hover {
-  background: rgb(50 149 136 / 100%);
+  background: var(--diwan-ink-hover);
 }
 
-.server-center button:focus {
-  background: rgb(50 149 136 / 100%);
+.server-center #open-create-org-link {
+  background: var(--diwan-soft);
+  color: var(--diwan-ink);
 }
 
-.certificates-card {
-  width: 80%;
+.server-center #open-create-org-link:hover {
+  background: var(--diwan-soft-hover);
 }
 
-.certificate-input {
-  width: 100%;
-  margin-top: 10px;
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--diwan-text-quiet);
+  font-size: 13px;
+}
+
+.divider hr {
+  flex: 1;
+  height: 1px;
+  margin: 0;
+  border: none;
+  background: var(--diwan-border);
+}
+
+.server-network-option {
   display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  color: var(--diwan-accent);
+  font-weight: 500;
+  cursor: pointer;
 }
 
-.certificate-input div {
-  align-self: center;
+.server-network-option:hover #open-network-settings {
+  text-decoration: underline;
 }
 
-.certificate-input .setting-input-value {
-  margin-left: 10px;
-  max-width: 100%;
+i.open-network-button {
+  font-size: 18px;
 }
+
+/* Shortcuts */
 
 .tip {
-  background: none;
-  padding: 0;
+  border: none;
+  background: var(--diwan-soft);
 }
 
-.tip:hover {
-  box-shadow: none;
+.tip p {
+  margin: 6px 0;
+}
+
+.tip b {
+  font-weight: 600;
 }
 
 .md-14 {
-  font-size: 14px;
-  vertical-align: middle;
-  padding-right: 6px;
+  padding-inline-end: 6px;
+  font-size: 18px;
+  vertical-align: -4px;
 }
 
 #open-hotkeys-link {
+  color: var(--diwan-accent);
   text-decoration: underline;
   cursor: pointer;
 }
 
-.server-network-option {
-  font-weight: bold;
-  font-size: 1.1rem;
-  margin-top: 10px;
-  padding-top: 15px;
-  align-items: center;
-  text-align: center;
-  color: rgb(78 191 172);
-  width: 98%;
-  height: 46px;
-  cursor: pointer;
-}
-
-i.open-network-button {
-  font-size: 16px;
-  cursor: pointer;
-  padding-left: 5px;
-  position: absolute;
-}
-
-/* responsive grid */
-@media (width >= 500px) and (width <= 720px) {
-  #new-server-container {
-    padding-left: 0;
-    width: 60vw;
-    padding-right: 4vh;
+@media (width <= 720px) {
+  #sidebar {
+    width: 64px;
   }
 
-  .page-title {
-    width: 60vw;
-  }
-}
-
-@media (width <= 500px) {
-  #new-server-container {
-    padding-left: 0;
-    width: 54%;
-  }
-
-  .page-title {
-    width: 54%;
-  }
-}
-
-@media (width <= 650px) {
-  .selected-css-path,
-  .download-folder-path {
-    margin-right: 15px;
-  }
-
-  #css-delete-action {
-    margin-left: 10px;
-  }
-
-  #css-delete-action span {
+  #settings-header,
+  .nav span {
     display: none;
   }
-}
 
-@media (width <= 720px) {
-  .modal-container {
-    width: 60vw;
-    padding: 40px;
-    min-width: 300px;
+  #settings-container {
+    padding: 20px;
   }
 
-  .server-center button {
-    margin-right: -12px;
-    width: 100%;
-  }
-
-  .divider {
-    margin-right: -8px;
-  }
-
-  .divider hr {
-    margin-left: 6px;
-    margin-right: 6px;
-    width: 43%;
-  }
-}
-
-@media (width <= 600px) {
-  .divider {
-    margin-left: 4%;
-  }
-
-  .divider hr {
-    margin-left: 2px;
-    margin-right: 2px;
-    width: 40%;
-  }
-}
-
-@media (width <= 900px) {
-  .settings-card {
-    flex-direction: column;
-    align-items: center;
-  }
-
+  #server-info-container .settings-card,
   .server-info-right {
-    flex-direction: column;
-    align-items: center;
+    flex-wrap: wrap;
   }
-
-  .action {
-    margin-top: 10px;
-  }
-}
-
-.lang-menu {
-  font-size: 13px;
-  font-weight: bold;
-  background: rgb(78 191 172 / 100%);
-  width: 100px;
-  height: 38px;
-  color: rgb(255 255 255 / 100%);
-  border-color: rgb(0 0 0 / 0%);
 }
 
 /* stylelint-disable-next-line selector-class-pattern */

@@ -1,14 +1,35 @@
+/* A subset with only the icons in use.  To add one, download the font again
+   with the full list of names:
+   https://developers.google.com/fonts/docs/material_symbols#optimize_the_icon_font */
 @font-face {
-  font-family: "Material Icons";
+  font-family: "Material Symbols Rounded";
   font-style: normal;
   font-weight: 400;
-  src:
-    local("Material Icons"),
-    local("MaterialIcons-Regular"),
-    url("../fonts/MaterialIcons-Regular.ttf") format("truetype");
+  src: url("../fonts/MaterialSymbolsRounded.woff2") format("woff2");
 }
 
 @font-face {
-  font-family: Montserrat;
-  src: url("../fonts/Montserrat-Regular.ttf") format("truetype");
+  font-family: Inter;
+  font-weight: 100 900;
+  src: url("../fonts/Inter.ttf") format("truetype");
+}
+
+/* The Arabic letters of Readex Pro look heavier than the Latin letters of
+   Inter at the same weight, so each weight here uses a lighter file. */
+@font-face {
+  font-family: "Readex Pro";
+  font-weight: 400 500;
+  src: url("../fonts/ReadexPro-Arabic-400.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Readex Pro";
+  font-weight: 501 699;
+  src: url("../fonts/ReadexPro-Arabic-500.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Readex Pro";
+  font-weight: 700 900;
+  src: url("../fonts/ReadexPro-Arabic-600.ttf") format("truetype");
 }

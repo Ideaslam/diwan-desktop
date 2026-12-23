@@ -1,8 +1,6 @@
 {
-	"About Zulip": "যুলিপ সম্পর্কে",
 	"Actual Size": "প্রকৃত সাইজ",
 	"Add Organization": "সংস্থা যুক্ত করুন",
-	"Add a Zulip organization": "একটি যুলিপ প্রতিষ্ঠান যুক্ত করুন",
 	"Add custom CSS": "কাস্টম সিএসএস যুক্ত করুন",
 	"Advanced": "অগ্রসর",
 	"Always start minimized": "সব সময় মিনিমাইজড ভাবে শুরু করুন",
@@ -23,7 +21,6 @@
 	"Connect to another organization": "অন্য একটি সংস্থার সাথে সংযুক্ত করুন",
 	"Connected organizations": "সংযুক্ত সংস্থা সমূহ",
 	"Copy": "কপি",
-	"Copy Zulip URL": "যুলিপ ইউআরএল কপি করুন",
 	"Create a new organization": "নতুন সংস্থা তৈরি করুন",
 	"Cut": "কাট",
 	"Delete": "ডিলিট",

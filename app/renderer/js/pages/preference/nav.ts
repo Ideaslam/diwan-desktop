@@ -9,15 +9,32 @@ type PreferenceNavigationProperties = {
 };
 
 export default class PreferenceNavigation {
-  navigationItems: Array<{navigationItem: NavigationItem; label: string}>;
+  navigationItems: Array<{
+    navigationItem: NavigationItem;
+    label: string;
+    icon: string;
+  }>;
+
   $el: Element;
   constructor(private readonly properties: PreferenceNavigationProperties) {
     this.navigationItems = [
-      {navigationItem: "General", label: t.__("General")},
-      {navigationItem: "Network", label: t.__("Network")},
-      {navigationItem: "AddServer", label: t.__("Add Organization")},
-      {navigationItem: "Organizations", label: t.__("Organizations")},
-      {navigationItem: "Shortcuts", label: t.__("Shortcuts")},
+      {navigationItem: "General", label: t.__("General"), icon: "tune"},
+      {navigationItem: "Network", label: t.__("Network"), icon: "lan"},
+      {
+        navigationItem: "AddServer",
+        label: t.__("Add Organization"),
+        icon: "add",
+      },
+      {
+        navigationItem: "Organizations",
+        label: t.__("Organizations"),
+        icon: "workspaces",
+      },
+      {
+        navigationItem: "Shortcuts",
+        label: t.__("Shortcuts"),
+        icon: "keyboard",
+      },
     ];
 
     this.$el = generateNodeFromHtml(this.templateHtml());
@@ -28,8 +45,10 @@ export default class PreferenceNavigation {
   templateHtml(): Html {
     const navigationItemsHtml = html``.join(
       this.navigationItems.map(
-        ({navigationItem, label}) =>
-          html`<div class="nav" id="nav-${navigationItem}">${label}</div>`,
+        ({navigationItem, label, icon}) =>
+          html`<div class="nav" id="nav-${navigationItem}" title="${label}">
+            <i class="material-icons">${icon}</i><span>${label}</span>
+          </div>`,
       ),
     );
 

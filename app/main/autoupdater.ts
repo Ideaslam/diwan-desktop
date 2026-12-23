@@ -60,7 +60,7 @@ export async function appUpdater(updateFromMenu = false): Promise<void> {
 
       void dialog.showMessageBox({
         message: t.__(
-          "A new version {{{version}}} of Zulip Desktop is available.",
+          "A new version {{{version}}} of Diwan Desktop is available.",
           {version: info.version},
         ),
         detail: t.__(
@@ -79,7 +79,7 @@ export async function appUpdater(updateFromMenu = false): Promise<void> {
       void dialog.showMessageBox({
         message: t.__("No updates available."),
         detail: t.__(
-          "You are running the latest version of Zulip Desktop.\nVersion: {{{version}}}",
+          "You are running the latest version of Diwan Desktop.\nVersion: {{{version}}}",
           {version: app.getVersion()},
         ),
       });
@@ -95,14 +95,14 @@ export async function appUpdater(updateFromMenu = false): Promise<void> {
       const messageText = updateAvailable
         ? t.__("Unable to download the update.")
         : t.__("Unable to check for updates.");
-      const link = "https://zulip.com/apps/";
+      const link = "https://github.com/Ideaslam/diwan-desktop/releases";
       (async () => {
         const {response} = await dialog.showMessageBox({
           type: "error",
           buttons: [t.__("Manual Download"), t.__("Cancel")],
           message: messageText,
           detail: t.__(
-            "Error: {{{error}}}\n\nThe latest version of Zulip Desktop is available at:\n{{{link}}}\nCurrent version: {{{version}}}",
+            "Error: {{{error}}}\n\nThe latest version of Diwan Desktop is available at:\n{{{link}}}\nCurrent version: {{{version}}}",
             {error: error.message, link, version: app.getVersion()},
           ),
         });

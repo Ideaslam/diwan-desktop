@@ -3,11 +3,11 @@ import {app} from "electron/main";
 import * as Sentry from "@sentry/electron/main";
 
 import {getConfigItem} from "../common/config-util.ts";
-import {dataCollection} from "../common/sentry-util.ts";
+import {dataCollection, errorReportingDsn} from "../common/sentry-util.ts";
 
 export const sentryInit = (): void => {
   Sentry.init({
-    dsn: "https://628dc2f2864243a08ead72e63f94c7b1@o48127.ingest.sentry.io/204668",
+    dsn: errorReportingDsn,
 
     // Don't report errors in development or if disabled by the user.
     beforeSend: (event) =>
@@ -16,7 +16,7 @@ export const sentryInit = (): void => {
     // We should ignore this error since it's harmless and we know the reason behind this
     // This error mainly comes from the console logs.
     // This is a temp solution until Sentry supports disabling the console logs
-    ignoreErrors: ["does not appear to be a valid Zulip server"],
+    ignoreErrors: ["does not appear to be a valid Diwan server"],
 
     dataCollection,
 

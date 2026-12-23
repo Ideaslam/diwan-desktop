@@ -57,7 +57,7 @@ function updateTrayIcon(mainWindow: BrowserWindow): void {
 function createTray(mainWindow: BrowserWindow): void {
   const contextMenu = Menu.buildFromTemplate([
     {
-      label: t.__("Zulip"),
+      label: t.__("Diwan"),
       click() {
         mainWindow.show();
       },

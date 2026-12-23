@@ -40,6 +40,8 @@ export default defineConfig({
   },
   renderer: {
     build: {
+      // The pages' Content-Security-Policy doesn't allow fonts in data: URLs.
+      assetsInlineLimit: 0,
       sourcemap: true,
       rolldownOptions: {
         input: {

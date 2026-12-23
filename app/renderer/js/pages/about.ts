@@ -21,15 +21,15 @@ export class AboutView {
     $shadow.querySelector("#version")!.textContent = `v${app.getVersion()}`;
     const maintenanceInfoHtml = html`
       <div class="maintenance-info">
-        <p class="detail maintainer">
+        <p>
           ${new Html({
-            html: t.__("Maintained by {{{link}}}Zulip{{{endLink}}}", {
+            html: t.__("Based on {{{link}}}Zulip{{{endLink}}}", {
               link: '<a href="https://zulip.com" target="_blank" rel="noopener noreferrer">',
               endLink: "</a>",
             }),
           })}
         </p>
-        <p class="detail license">
+        <p>
           ${new Html({
             html: t.__(
               "Available under the {{{link}}}Apache 2.0 License{{{endLink}}}",

@@ -59,7 +59,7 @@ function getToolsSubmenu(): MenuItemConstructorOptions[] {
       label: t.__("Release Notes"),
       click() {
         void shell.openExternal(
-          `https://github.com/zulip/zulip-desktop/releases/tag/v${app.getVersion()}`,
+          `https://github.com/Ideaslam/diwan-desktop/releases/tag/v${app.getVersion()}`,
         );
       },
     },
@@ -80,7 +80,7 @@ function getToolsSubmenu(): MenuItemConstructorOptions[] {
         // Put the log file in downloads folder
         const logFilePath = `${app.getPath(
           "downloads",
-        )}/Zulip-logs-${dateString}.zip`;
+        )}/Diwan-logs-${dateString}.zip`;
         zip.writeZip(logFilePath);
 
         // Open and select the log file
@@ -91,7 +91,7 @@ function getToolsSubmenu(): MenuItemConstructorOptions[] {
       type: "separator",
     },
     {
-      label: t.__("Toggle DevTools for Zulip App"),
+      label: t.__("Toggle DevTools for Diwan App"),
       accelerator:
         process.platform === "darwin" ? "Alt+Command+I" : "Ctrl+Shift+I",
       click(_item, focusedWindow) {
@@ -272,7 +272,7 @@ function getHelpSubmenu(): MenuItemConstructorOptions[] {
       enabled: false,
     },
     {
-      label: t.__("About Zulip"),
+      label: t.__("About Diwan"),
       click(_item, focusedWindow) {
         if (focusedWindow) {
           sendAction("open-about");
@@ -290,7 +290,9 @@ function getHelpSubmenu(): MenuItemConstructorOptions[] {
     {
       label: t.__("Report an Issue"),
       click() {
-        void shell.openExternal("https://zulip.com/help/contact-support");
+        void shell.openExternal(
+          "https://github.com/Ideaslam/diwan-desktop/issues",
+        );
       },
     },
   ];
@@ -426,7 +428,7 @@ function getDarwinTpl(
           type: "separator",
         },
         {
-          label: t.__("Copy Zulip URL"),
+          label: t.__("Copy Diwan URL"),
           accelerator: "Cmd+Shift+C",
           enabled: enableMenu,
           click(_item, focusedWindow) {
@@ -593,7 +595,7 @@ function getOtherTpl(properties: MenuProperties): MenuItemConstructorOptions[] {
           type: "separator",
         },
         {
-          label: t.__("Copy Zulip URL"),
+          label: t.__("Copy Diwan URL"),
           accelerator: "Ctrl+Shift+C",
           enabled: enableMenu,
           click(_item, focusedWindow) {

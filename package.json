@@ -1,11 +1,11 @@
 {
-  "name": "zulip",
+  "name": "diwan",
   "version": "5.14.3",
   "private": true,
-  "description": "Zulip Desktop App",
+  "description": "Diwan Desktop App",
   "license": "Apache-2.0",
-  "repository": "github:zulip/zulip-desktop",
-  "bugs": "https://github.com/zulip/zulip-desktop/issues",
+  "repository": "github:Ideaslam/diwan-desktop",
+  "bugs": "https://github.com/Ideaslam/diwan-desktop/issues",
   "author": "Kandra Labs, Inc. <support@zulip.com>",
   "type": "module",
   "main": "./out/main/index.js",
@@ -73,11 +73,11 @@
     "xo": "^5.0.0",
     "zod": "^4.1.5"
   },
-  "productName": "Zulip",
-  "desktopName": "org.zulip.Zulip.desktop",
+  "productName": "Diwan",
+  "desktopName": "com.roya.diwan.desktop",
   "copyright": "Kandra Labs, Inc.",
   "build": {
-    "appId": "org.zulip.zulip-electron",
+    "appId": "com.roya.diwan",
     "asar": true,
     "asarUnpack": [
       "**/*.node"
@@ -118,7 +118,7 @@
     "linux": {
       "category": "Chat;GNOME;GTK;Network;InstantMessaging",
       "icon": "build/zulip.png",
-      "description": "Zulip Desktop Client for Linux",
+      "description": "Diwan Desktop Client for Linux",
       "target": [
         "deb",
         "tar.xz",
@@ -131,13 +131,7 @@
     },
     "deb": {
       "packageCategory": "net",
-      "synopsis": "Zulip Desktop App",
-      "fpm": [
-        "--before-install=./packaging/deb-before-install.sh",
-        "./packaging/deb-apt.sources=/etc/apt/sources.list.d/zulip-desktop.sources",
-        "./packaging/deb-apt.asc=/usr/share/keyrings/zulip-desktop.asc",
-        "./packaging/deb-release-upgrades.cfg=/etc/update-manager/release-upgrades.d/zulip-desktop.cfg"
-      ]
+      "synopsis": "Diwan Desktop App"
     },
     "snapcraft": {
       "base": "core24",
@@ -174,15 +168,7 @@
           ]
         }
       ],
-      "icon": "build/icon.ico",
-      "azureSignOptions": {
-        "endpoint": "https://eus.codesigning.azure.net/",
-        "codeSigningAccountName": "kandralabs",
-        "certificateProfileName": "kandralabs",
-        "publisherName": "Kandra Labs, Inc.",
-        "timestampRfc3161": "http://timestamp.acs.microsoft.com",
-        "timestampDigest": "SHA256"
-      }
+      "icon": "build/icon.ico"
     },
     "msi": {
       "artifactName": "${productName}-${version}-${arch}.${ext}"

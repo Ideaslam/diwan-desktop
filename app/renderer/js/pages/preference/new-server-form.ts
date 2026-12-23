@@ -23,9 +23,7 @@ export function initNewServerForm({
         <input
           class="setting-input-value"
           autofocus
-          placeholder="${t.__(
-            "your-organization.zulipchat.com or zulip.your-organization.com",
-          )}"
+          placeholder="${t.__("chat.your-organization.com")}"
         />
       </div>
       <div class="server-center">

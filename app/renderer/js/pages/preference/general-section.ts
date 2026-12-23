@@ -12,6 +12,7 @@ import supportedLocales from "../../../../../public/translations/supported-local
 import * as ConfigUtil from "../../../../common/config-util.ts";
 import * as EnterpriseUtil from "../../../../common/enterprise-util.ts";
 import {html} from "../../../../common/html.ts";
+import {errorReportingDsn} from "../../../../common/sentry-util.ts";
 import {t} from "../../../../common/translation-util.ts";
 import {ipcRenderer} from "../../typed-ipc-renderer.ts";
 
@@ -91,7 +92,7 @@ export function initGeneralSection({$root}: GeneralSectionProperties): void {
         </div>
         <div class="setting-row" id="silent-option">
           <div class="setting-description">
-            ${t.__("Mute all sounds from Zulip")}
+            ${t.__("Mute all sounds from Diwan")}
           </div>
           <div class="setting-control"></div>
         </div>
@@ -141,7 +142,11 @@ export function initGeneralSection({$root}: GeneralSectionProperties): void {
 
       <div class="title">${t.__("Advanced")}</div>
       <div class="settings-card">
-        <div class="setting-row" id="enable-error-reporting">
+        <div
+          class="setting-row"
+          id="enable-error-reporting"
+          style="display:${errorReportingDsn === undefined ? "none" : ""}"
+        >
           <div class="setting-description">
             ${t.__("Enable error reporting (requires restart)")}
           </div>
@@ -166,7 +171,7 @@ export function initGeneralSection({$root}: GeneralSectionProperties): void {
             </div>
           </div>
           <div class="action red" id="css-delete-action">
-            <i class="material-icons">indeterminate_check_box</i>
+            <i class="material-icons">delete</i>
             <span>${t.__("Delete")}</span>
           </div>
         </div>
@@ -579,7 +584,7 @@ export function initGeneralSection({$root}: GeneralSectionProperties): void {
 
   async function factoryResetSettings(): Promise<void> {
     const clearAppDataMessage = t.__(
-      "When the application restarts, it will be as if you have just downloaded the Zulip app.",
+      "When the application restarts, it will be as if you have just downloaded the Diwan app.",
     );
     const appDataPath = path.join(app.getPath("appData"), app.name);
 
